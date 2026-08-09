@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Վիկտորիայի 15-ամյակը</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* Ամբողջ էջի ֆոնային նկարը */
+        .page-container {
+            position: relative;
+            width: 100%;
+            background-image: url('vika.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Նկարի վրայի թափանցիկ շերտը (կարող ես 0.2-ը փոխել՝ ըստ ցանկության) */
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+.hero-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.8s; }
+        .delay-3 { animation-delay: 1.3s; }
+        .delay-4 { animation-delay: 1.8s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .date-huge {
+            font-size: 65px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+            margin-bottom: 5px;
+        }
+
+        .name-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+        }
+.music-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .countdown {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            min-width: 60px;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .time-box label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ddd;
+        }
+
+        .invitation-text {
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 100%;
+            margin: 25px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+            font-weight: 500;
+            padding: 0 10px;
+        }
+.location-block {
+            margin-top: 25px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+        }
+
+        .res-img {
+            width: 100%;
+            height: 190px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .location-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        }
+
+        .location-time {
+            font-size: 16px;
+            color: #f0f0f0;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+        }
+
+        .map-btn, .submit-btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 12px 30px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .rsvp-block {
+            margin-top: 35px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .rsvp-block h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+        }
+
+        .rsvp-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rsvp-form input, 
+        .rsvp-form select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            outline: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .rsvp-form input::placeholder {
+            color: #dddddd;
+        }
+
+        .submit-btn {
+            background: #d4b595;
+            color: #ffffff;
+            width: 100%;
+            padding: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="page-container">
+        <!-- Նկարի թափանցիկ շերտ -->
+        <div class="image-overlay"></div>
+        
+        <div class="content-wrapper">
+            <!-- Առաջին էկրանը. 21, հետո 08, հետո 26, հետո Վիկտորիա -->
+            <div class="hero-screen">
+                <div class="date-huge fade-in delay-1">21</div>
+                <div class="date-huge fade-in delay-2">08</div>
+                <div class="date-huge fade-in delay-3">26</div>
+                <h1 class="name-title fade-in delay-4">Վիկտորիա</h1>
+            </div>
+
+            <!-- Երաժշտության կոճակ -->
+            <button id="playBtn" class="music-btn" title="Նվագարկել">▶</button>
+
+            <!-- Հետհաշվարկի թայմեր -->
+            <div class="countdown">
+                <div class="time-box"><span id="days">00</span><label>Օր</label></div>
+                <div class="time-box"><span id="hours">00</span><label>Ժամ</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>Րոպե</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>Վայրկյան</label></div>
+            </div>
+
+            <!-- Հրավերի տեքստ -->
+            <div class="invitation-text">
+                <p><strong>Ուշադրությո՜ւն…</strong> Տարվա ամենաուրախ երեկույթը սկսվելու է շուտով՝ 21.08.26-ին։</p><br>
+                <p>Ես նշում եմ իմ 15-ամյակը, և առանց քեզ տոնը ամբողջական չի լինի։</p><br>
+                <p>Ինձ համար պատրաստիր լավ տրամադրություն և արի միասին վայելենք իմ օրը:</p><br>
+                <p><strong>Սիրով սպասում եմ քեզ։</strong></p>
+            </div>
+
+            <!-- Հասցե և Ռեստորան -->
+            <div class="location-block">
+                <img src="restoran.jpg" alt="Ոսկե Ծիրան Պրեմիում Հալլ" class="res-img">
+                <div class="location-title">Ոսկե Ծիրան Պրեմիում Հալլ</div>
+                <div class="location-time">17։00</div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Ոսկե+Ծիրան+Պրեմիում+Հալլ" target="_blank" class="map-btn">Քարտեզ</a>
+            </div>
+
+            <!-- RSVP -->
+            <div class="rsvp-block">
+                <h2>RSVP</h2>
+                <form id="rsvpForm" class="rsvp-form">
+                    <input type="text" id="name" placeholder="Անուն Ազգանուն" required>
+                    <select id="attend">
+                        <option value="Կմասնակցեմ" style="color:#000;">Կմասնակցեմ</option>
+                        <option value="Չեմ կարող" style="color:#000;">Չեմ կարող</option>
+                    </select>
+                    <input type="number" id="count" placeholder="Մարդկանց քանակը" min="1" required>
+                    <button type="submit" class="submit-btn">Ուղարկել</button>
+                </form>
+            </div>
+        </div>
+    </div>
+<script>
+        // Երաժշտություն
+        const audio = document.getElementById("bgMusic");
+        const playBtn = document.getElementById("playBtn");
+
+        playBtn.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = "❚❚";
+            } else {
+                audio.pause();
+                playBtn.textContent = "▶";
+            }
+        });
+
+        // Հետհաշվարկի թայմեր (Մինչև 2026-08-21T17:00:00)
+        const eventDate = new Date("August 21, 2026 17:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = eventDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById("days").textContent = String(days).padStart(2, '0');
+                document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // WhatsApp RSVP
+        document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const attend = document.getElementById("attend").value;
+            const count = document.getElementById("count").value;
+
+            const message = `Բարև, ես ${name} եմ: ${attend} (${count} անձ):`;
+            const whatsappUrl = `https://wa.me/37499872999?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
